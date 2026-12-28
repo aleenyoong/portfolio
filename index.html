@@ -175,10 +175,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 80px;display:fl
 .modal-gallery img:hover{transform:scale(1.02)}
 
 /* === ABOUT === */
-.about-layout{display:grid;grid-template-columns:280px 1fr;gap:32px;align-items:start}
+.about-layout{display:grid;grid-template-columns:320px 1fr;gap:32px;align-items:start}
 .about-card{border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--border);text-align:center;padding-bottom:20px}
-.about-card .aimg{width:100%;aspect-ratio:3/4;overflow:hidden}
-.about-card .aimg img{width:100%;height:100%;object-fit:cover}
+.about-card .aimg{width:100%;aspect-ratio:3/4;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(139,92,246,.15),rgba(6,182,212,.1))}
+.about-card .aimg img{width:85%;height:auto;object-fit:contain;filter:drop-shadow(0 4px 20px rgba(0,0,0,.4))}
 .about-card h3{font-family:'Lilita One',sans-serif;font-size:18px;margin:14px 16px 2px;letter-spacing:-.5px}
 .about-card .arole{font-size:11px;color:var(--muted);margin-bottom:10px}
 .about-card .asocials{display:flex;justify-content:center;gap:8px}
@@ -386,6 +386,7 @@ nav.scrolled{background:rgba(10,10,20,.95);border-bottom-color:rgba(139,92,246,.
 <nav id="mainNav" class="build-target">
   <a href="#" class="logo">LA<i>.</i></a>
   <div class="nav-r">
+    <a href="#">Home</a>
     <a href="#projects">Work</a>
     <a href="#toolkit">Tools</a>
     <a href="#about">About</a>
@@ -619,7 +620,7 @@ nav.scrolled{background:rgba(10,10,20,.95);border-bottom-color:rgba(139,92,246,.
     <div class="flip-card reveal" id="aboutCard">
       <div class="flip-card-inner">
         <div class="about-card flip-card-front">
-          <div class="aimg"><img src="about-photo.png" alt="Louis Alexander S." style="object-fit:contain;background:var(--card)"></div>
+          <div class="aimg"><img src="about-photo.png" alt="Louis Alexander S."></div>
           <h3>Louis Alexander S.</h3>
           <div class="arole">Interior Designer · UPN VJT</div>
           <div class="asocials">
