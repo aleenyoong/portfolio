@@ -893,13 +893,13 @@ function startOrbit() {
   const ov = document.getElementById('buildCursors');
   if (!ov) return;
   const cs = ov.querySelectorAll('.build-cursor');
-  const r = 90;
+  const r = 150;
   orbitT0 = performance.now();
-  const logo = document.querySelector('.preloader-logo');
+  const pInner = document.querySelector('.preloader-inner');
   function tick() {
     let cx, cy;
-    if (logo && logo.offsetParent !== null) {
-      const lr = logo.getBoundingClientRect();
+    if (pInner && pInner.offsetParent !== null) {
+      const lr = pInner.getBoundingClientRect();
       cx = lr.left + lr.width / 2;
       cy = lr.top + lr.height / 2;
     } else {
