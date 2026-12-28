@@ -338,8 +338,8 @@ nav.scrolled{background:rgba(10,10,20,.95);border-bottom-color:rgba(139,92,246,.
 .build-target.built{opacity:1;transform:scale(1);transition:opacity .4s cubic-bezier(.22,1,.36,1),transform .4s cubic-bezier(.22,1,.36,1)}
 
 /* === CURSOR BUILD === */
-#buildCursors{position:fixed;inset:0;z-index:9998;pointer-events:none}
-.build-cursor{position:fixed;width:28px;height:28px;pointer-events:none;opacity:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));z-index:9998}
+#buildCursors{position:fixed;inset:0;z-index:10000;pointer-events:none}
+.build-cursor{position:fixed;width:28px;height:28px;pointer-events:none;opacity:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));z-index:10000}
 .build-box{position:fixed;border:2.5px dashed var(--purple);border-radius:12px;pointer-events:none;z-index:9997;transform-origin:0 0}
 .build-ripple{position:fixed;width:30px;height:30px;border-radius:50%;border:2px solid var(--green);pointer-events:none;z-index:9997;transform:translate(-50%,-50%) scale(0);animation:rippleOut .5s ease-out forwards}
 @keyframes drawBox{0%{transform:scale(0,0);opacity:1}30%{transform:scale(1,.2);opacity:1}70%{transform:scale(1,1);opacity:.8}100%{transform:scale(1,1);opacity:0}}
@@ -880,13 +880,37 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   a.addEventListener('click', e => { const t = document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); } });
 });
 
+// === CURSOR ORBIT (during preloader) ===
+let orbitRAF = 0, orbitAngle = 0, orbitT0 = 0;
+function startOrbit() {
+  const ov = document.getElementById('buildCursors');
+  if (!ov) return;
+  const cs = ov.querySelectorAll('.build-cursor');
+  const r = 72;
+  orbitT0 = performance.now();
+  function tick() {
+    const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+    const fade = Math.min(1, (performance.now() - orbitT0) / 700);
+    orbitAngle += 0.016;
+    cs.forEach((c, i) => {
+      const a = orbitAngle + (i / cs.length) * Math.PI * 2;
+      c.style.left = (cx + Math.cos(a) * r) + 'px';
+      c.style.top = (cy + Math.sin(a) * r) + 'px';
+      c.style.opacity = fade;
+    });
+    orbitRAF = requestAnimationFrame(tick);
+  }
+  orbitRAF = requestAnimationFrame(tick);
+}
+
 // === PRELOADER ===
+startOrbit();
 const pFill = document.getElementById('preloaderFill');
 const pPct = document.getElementById('preloaderPct');
 let prog = 0;
 const pInt = setInterval(() => {
   prog += Math.random() * 12 + 5;
-  if (prog >= 100) { prog = 100; clearInterval(pInt); setTimeout(() => { document.getElementById('preloader').classList.add('done'); setTimeout(startBuild, 500); }, 400); }
+  if (prog >= 100) { prog = 100; clearInterval(pInt); setTimeout(() => { document.getElementById('preloader').classList.add('done'); setTimeout(startBuild, 800); }, 400); }
   pFill.style.width = prog + '%';
   pPct.textContent = Math.floor(prog) + '%';
 }, 120);
@@ -921,10 +945,9 @@ document.getElementById('copyEmail').addEventListener('click', function() {
 
 // === CURSOR BUILD ANIMATION ===
 function startBuild() {
+  cancelAnimationFrame(orbitRAF);
   const overlay = document.getElementById('buildCursors');
   const cursors = overlay.querySelectorAll('.build-cursor');
-  const cx = window.innerWidth / 2;
-  const cy = window.innerHeight / 2;
   const groups = [
     { target: '#mainNav', also: [] },
     { target: '.hero-eyebrow', also: ['.hero-hey'] },
@@ -941,17 +964,16 @@ function startBuild() {
     const rect = el.getBoundingClientRect();
     const tx = rect.left + 2;
     const ty = rect.top + 2;
-    const delay = i * 130;
-    cursor.style.left = cx + 'px';
-    cursor.style.top = cy + 'px';
+    const fromX = parseFloat(cursor.style.left) || window.innerWidth / 2;
+    const fromY = parseFloat(cursor.style.top) || window.innerHeight / 2;
+    const delay = i * 220;
     cursor.animate([
-      { left: cx+'px', top: cy+'px', opacity: 0, transform: 'scale(.5)' },
-      { left: cx+'px', top: cy+'px', opacity: 1, transform: 'scale(1)', offset: 0.1 },
-      { left: tx+'px', top: ty+'px', opacity: 1, transform: 'scale(1)', offset: 0.55 },
-      { left: tx+'px', top: ty+'px', opacity: 1, transform: 'scale(.8)', offset: 0.63 },
-      { left: tx+'px', top: ty+'px', opacity: 1, transform: 'scale(1)', offset: 0.72 },
+      { left: fromX+'px', top: fromY+'px', opacity: 1, transform: 'scale(1)' },
+      { left: tx+'px', top: ty+'px', opacity: 1, transform: 'scale(1)', offset: 0.6 },
+      { left: tx+'px', top: ty+'px', opacity: 1, transform: 'scale(.85)', offset: 0.72 },
+      { left: tx+'px', top: ty+'px', opacity: 1, transform: 'scale(1)', offset: 0.82 },
       { left: tx+'px', top: ty+'px', opacity: 0, transform: 'scale(1)', offset: 1 }
-    ], { duration: 1000, delay: delay, fill: 'forwards', easing: 'cubic-bezier(.22,1,.36,1)' });
+    ], { duration: 1300, delay: delay, fill: 'forwards', easing: 'cubic-bezier(.22,1,.36,1)' });
     setTimeout(() => {
       const box = document.createElement('div');
       box.className = 'build-box';
@@ -959,7 +981,7 @@ function startBuild() {
       box.style.top = (rect.top - 6) + 'px';
       box.style.width = (rect.width + 12) + 'px';
       box.style.height = (rect.height + 12) + 'px';
-      box.style.animation = 'drawBox .5s cubic-bezier(.22,1,.36,1) forwards';
+      box.style.animation = 'drawBox .6s cubic-bezier(.22,1,.36,1) forwards';
       document.body.appendChild(box);
       const ripple = document.createElement('div');
       ripple.className = 'build-ripple';
@@ -969,14 +991,14 @@ function startBuild() {
       setTimeout(() => {
         el.classList.add('built');
         group.also.forEach(sel => { const a = document.querySelector(sel); if (a) a.classList.add('built'); });
-      }, 100);
-      setTimeout(() => { box.remove(); ripple.remove(); }, 600);
-    }, delay + 480);
+      }, 150);
+      setTimeout(() => { box.remove(); ripple.remove(); }, 700);
+    }, delay + 750);
   });
   setTimeout(() => {
     overlay.remove();
     document.querySelectorAll('.build-target:not(.built)').forEach(el => el.classList.add('built'));
-  }, groups.length * 130 + 1200);
+  }, groups.length * 220 + 1800);
 }
 </script>
 </body>
