@@ -105,41 +105,33 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 80px;display:fl
 .tool .fill{height:100%;border-radius:2px}
 .tool .lvl{font-family:'Caveat',cursive;font-size:13px;color:var(--muted)}
 
-/* === PROJECTS CAROUSEL === */
-.carousel-wrap{position:relative}
-.carousel{overflow:hidden;border-radius:24px}
-.carousel-track{display:flex;transition:transform .5s cubic-bezier(.22,1,.36,1)}
-.slide{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:1.2fr 1fr;min-height:460px;background:var(--card);border:1px solid var(--border);border-radius:24px;cursor:pointer}
-.slide .s-img{position:relative;overflow:hidden;border-radius:24px 0 0 24px}
-.slide .s-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.slide:hover .s-img img{transform:scale(1.04)}
-.slide .s-num{position:absolute;top:20px;left:24px;font-family:'Lilita One',sans-serif;font-size:80px;color:rgba(255,255,255,.08);line-height:1}
-.slide .s-tags{position:absolute;bottom:20px;left:20px;display:flex;gap:6px}
-.ptag{padding:5px 14px;border-radius:50px;font-size:11px;font-weight:700;backdrop-filter:blur(8px)}
-.slide .s-body{padding:36px 32px;display:flex;flex-direction:column;justify-content:center}
-.slide .s-body h3{font-family:'Lilita One',sans-serif;font-size:28px;margin-bottom:6px;letter-spacing:-1px}
-.slide .s-body .s-sub{font-family:'Caveat',cursive;font-size:18px;color:var(--yellow);margin-bottom:14px}
-.slide .s-body p{font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:18px}
+/* === PROJECTS POSTER CAROUSEL === */
+.poster-carousel{position:relative;overflow:hidden;padding:20px 0 0}
+.poster-track{display:flex;align-items:center;gap:16px;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.poster-card{flex:0 0 260px;cursor:pointer;transition:all .5s cubic-bezier(.22,1,.36,1);transform:scale(.78);filter:brightness(.45);position:relative}
+.poster-card.active{transform:scale(1);filter:brightness(1);z-index:2}
+.poster-frame{aspect-ratio:2/3;border-radius:20px;overflow:hidden;position:relative;box-shadow:0 8px 32px rgba(0,0,0,.4)}
+.poster-card.active .poster-frame{box-shadow:0 20px 60px rgba(0,0,0,.7),0 0 0 1px rgba(139,92,246,.2)}
+.poster-frame img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.poster-card.active:hover .poster-frame img{transform:scale(1.05)}
+.poster-gradient{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.9) 0%,rgba(0,0,0,.25) 40%,transparent 55%);pointer-events:none}
+.poster-label{position:absolute;bottom:0;left:0;right:0;padding:20px;z-index:2}
+.poster-label h3{font-family:'Lilita One',sans-serif;font-size:20px;color:#fff;margin-bottom:3px;letter-spacing:-.5px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.poster-label .p-sub{font-family:'Caveat',cursive;font-size:15px;color:var(--yellow);opacity:.9}
+.poster-badge{position:absolute;top:14px;right:14px;padding:5px 14px;border-radius:50px;font-size:10px;font-weight:700;backdrop-filter:blur(8px);z-index:2}
+.poster-idx{position:absolute;top:12px;left:16px;font-family:'Lilita One',sans-serif;font-size:52px;color:rgba(255,255,255,.06);z-index:1;line-height:1}
 .pmeta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
 .pm{padding:6px 10px;background:rgba(10,10,20,.5);border-radius:8px;font-size:10px}
 .pm .l{color:var(--dim);text-transform:uppercase;letter-spacing:.5px;display:block;font-size:8px}
 .pm .v{font-weight:700;margin-top:1px}
-.pgal{display:flex;gap:6px;margin-top:auto}
-.pgal-t{width:60px;height:44px;border-radius:10px;overflow:hidden;border:1px solid var(--border);transition:border-color .2s;cursor:pointer}
-.pgal-t:hover{border-color:var(--purple)}
-.pgal-t img{width:100%;height:100%;object-fit:cover}
-.pgal-more{width:60px;height:44px;border-radius:10px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--muted)}
-.s-view{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;background:var(--purple);border-radius:12px;font-size:12px;font-weight:700;color:#fff;margin-top:12px;width:fit-content;transition:all .2s}
-.s-view:hover{opacity:.85;transform:translateY(-1px)}
-.car-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:rgba(139,92,246,.85);border:none;color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:5;transition:all .2s;box-shadow:0 4px 20px rgba(139,92,246,.4)}
+.car-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(139,92,246,.85);border:none;color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:5;transition:all .2s;box-shadow:0 4px 20px rgba(139,92,246,.4)}
 .car-nav:hover{background:var(--purple);transform:translateY(-50%) scale(1.1)}
-.car-prev{left:-24px}
-.car-next{right:-24px}
+.car-prev{left:16px}
+.car-next{right:16px}
 .car-nav:disabled{opacity:.25;cursor:default;transform:translateY(-50%)}
-.car-dots{display:flex;justify-content:center;gap:8px;margin-top:20px}
+.car-dots{display:flex;justify-content:center;gap:8px;margin-top:24px}
 .car-dot{width:10px;height:10px;border-radius:50%;background:var(--border);border:none;cursor:pointer;transition:all .25s;padding:0}
 .car-dot.active{background:var(--purple);width:32px;border-radius:5px}
-.car-counter{text-align:center;margin-top:10px;font-family:'Caveat',cursive;font-size:16px;color:var(--muted)}
 
 /* === PROJECT DETAIL MODAL === */
 .modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.85);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
@@ -240,11 +232,11 @@ footer p{font-size:11px;color:var(--dim)}
   .hero-chips{justify-content:center}
   .hero-right{order:-1}
   .photo-standalone{max-width:300px}
-  .slide{grid-template-columns:1fr}
-  .slide .s-img{border-radius:24px 24px 0 0;aspect-ratio:16/10}
-  .slide{min-height:auto}
-  .car-prev{left:8px}
-  .car-next{right:8px}
+  .poster-card{flex:0 0 200px}
+  .poster-frame{border-radius:14px}
+  .poster-label h3{font-size:16px}
+  .poster-label{padding:14px}
+  .car-nav{width:36px;height:36px;font-size:16px}
   .about-layout{grid-template-columns:1fr}
   .section{padding:60px 20px}
   .hero{padding:100px 20px 40px}
@@ -515,102 +507,62 @@ nav.scrolled{background:rgba(10,10,20,.95);border-bottom-color:rgba(139,92,246,.
   <div class="sec-head reveal">
     <span class="sec-num">03</span>
     <h2>Recent Projects</h2>
-    <div class="num">4</div>
-    <span class="hand">~ swipe to explore</span>
+    <span class="hand">~ tap poster to explore</span>
   </div>
-  <div class="carousel-wrap reveal">
-    <button class="car-nav car-prev" id="car-prev" disabled>&#8249;</button>
-    <button class="car-nav car-next" id="car-next">&#8250;</button>
-    <div class="carousel">
-      <div class="carousel-track" id="car-track">
-        <div class="slide" data-proj="0">
-          <div class="s-img">
-            <img src="ws1.jpg" alt="Workspace Interior GPPS Sawahan">
-            <div class="s-num">01</div>
-            <div class="s-tags"><span class="ptag" style="background:rgba(163,230,53,.85);color:#0a0a14">Commercial</span><span class="ptag" style="background:rgba(10,10,20,.7);color:#fff">Nordic</span></div>
-          </div>
-          <div class="s-body">
+  <div class="poster-carousel reveal">
+    <div class="poster-track" id="poster-track">
+      <div class="poster-card active" data-proj="0">
+        <div class="poster-frame">
+          <img src="ws1.jpg" alt="Workspace Interior">
+          <div class="poster-gradient"></div>
+          <span class="poster-idx">01</span>
+          <span class="poster-badge" style="background:rgba(163,230,53,.85);color:#0a0a14">Commercial</span>
+          <div class="poster-label">
             <h3>Workspace Interior</h3>
-            <div class="s-sub">GPPS Sawahan · Semester 5</div>
-            <p>Workspace dengan konsep Nordic — kehangatan kayu alami, pencahayaan organik, dan suasana tenang. Meliputi co-working, kafe, ruang rapat, dan ruang konseling.</p>
-            <div class="pmeta">
-              <div class="pm"><span class="l">Tools</span><span class="v">SketchUp, AutoCAD</span></div>
-              <div class="pm"><span class="l">Type</span><span class="v">Worship Space</span></div>
-            </div>
-            <div class="pgal">
-              <div class="pgal-t" data-src="ws2.jpg"><img src="ws2.jpg" alt=""></div>
-              <div class="pgal-t" data-src="ws3.jpg"><img src="ws3.jpg" alt=""></div>
-              <div class="pgal-t" data-src="ws4.jpg"><img src="ws4.jpg" alt=""></div>
-              <div class="pgal-more">+3</div>
-            </div>
-            <span class="s-view">View Details ↗</span>
+            <div class="p-sub">GPPS Sawahan · Nordic</div>
           </div>
         </div>
-        <div class="slide" data-proj="1">
-          <div class="s-img">
-            <img src="gb2.jpg" alt="The Gilded Barber">
-            <div class="s-num">02</div>
-            <div class="s-tags"><span class="ptag" style="background:rgba(251,191,36,.85);color:#0a0a14">Commercial</span><span class="ptag" style="background:rgba(10,10,20,.7);color:#fff">Art Deco</span></div>
-          </div>
-          <div class="s-body">
+      </div>
+      <div class="poster-card" data-proj="1">
+        <div class="poster-frame">
+          <img src="gb2.jpg" alt="The Gilded Barber">
+          <div class="poster-gradient"></div>
+          <span class="poster-idx">02</span>
+          <span class="poster-badge" style="background:rgba(251,191,36,.85);color:#0a0a14">Commercial</span>
+          <div class="poster-label">
             <h3>The Gilded Barber</h3>
-            <div class="s-sub">"Where Timeless Elegance Meets Modern Grooming"</div>
-            <p>Barbershop premium Art Deco — emerald green & gold, marmer, brass, dan kayu walnut menghadirkan kesan mewah dan craftsmanship tinggi.</p>
-            <div class="pmeta">
-              <div class="pm"><span class="l">Tools</span><span class="v">SketchUp, AutoCAD</span></div>
-              <div class="pm"><span class="l">Material</span><span class="v">Marble, Brass, Walnut</span></div>
-            </div>
-            <div class="pgal">
-              <div class="pgal-t" data-src="gb1.jpg"><img src="gb1.jpg" alt=""></div>
-              <div class="pgal-t" data-src="gb3.jpg"><img src="gb3.jpg" alt=""></div>
-              <div class="pgal-more">poster</div>
-            </div>
-            <span class="s-view">View Details ↗</span>
+            <div class="p-sub">Art Deco Luxury</div>
           </div>
         </div>
-        <div class="slide" data-proj="2">
-          <div class="s-img">
-            <img src="lk1.jpg" alt="Lab Komputer">
-            <div class="s-num">03</div>
-            <div class="s-tags"><span class="ptag" style="background:rgba(6,182,212,.85);color:#0a0a14">Educational</span></div>
-          </div>
-          <div class="s-body">
+      </div>
+      <div class="poster-card" data-proj="2">
+        <div class="poster-frame">
+          <img src="lk1.jpg" alt="Lab Komputer">
+          <div class="poster-gradient"></div>
+          <span class="poster-idx">03</span>
+          <span class="poster-badge" style="background:rgba(6,182,212,.85);color:#0a0a14">Educational</span>
+          <div class="poster-label">
             <h3>Lab Komputer</h3>
-            <div class="s-sub">Interior Laboratorium</div>
-            <p>Lab komputer dengan warm wood, panel akustik, dan tata letak ergonomis stadium seating untuk lingkungan belajar yang nyaman dan kondusif.</p>
-            <div class="pmeta">
-              <div class="pm"><span class="l">Tools</span><span class="v">SketchUp, AutoCAD</span></div>
-              <div class="pm"><span class="l">Feature</span><span class="v">Acoustic Panels</span></div>
-            </div>
-            <div class="pgal">
-              <div class="pgal-t" data-src="lk2.jpg"><img src="lk2.jpg" alt=""></div>
-              <div class="pgal-t" data-src="lk3.jpg"><img src="lk3.jpg" alt=""></div>
-              <div class="pgal-more">plan</div>
-            </div>
-            <span class="s-view">View Details ↗</span>
+            <div class="p-sub">Interior Laboratorium</div>
           </div>
         </div>
-        <div class="slide" data-proj="3">
-          <div class="s-img">
-            <img src="va1.jpg" alt="Vici Avarana">
-            <div class="s-num">04</div>
-            <div class="s-tags"><span class="ptag" style="background:rgba(236,72,153,.85);color:#fff">Furniture</span></div>
-          </div>
-          <div class="s-body">
+      </div>
+      <div class="poster-card" data-proj="3">
+        <div class="poster-frame">
+          <img src="va1.jpg" alt="Vici Avarana">
+          <div class="poster-gradient"></div>
+          <span class="poster-idx">04</span>
+          <span class="poster-badge" style="background:rgba(236,72,153,.85);color:#fff">Furniture</span>
+          <div class="poster-label">
             <h3>Vici Avarana</h3>
-            <div class="s-sub">Partisi Multifungsi · Desain Mebel 2</div>
-            <p>Partisi dual-function: tegak sebagai sekat ruangan, zigzag terintegrasi meja kerja. Stained glass bermotif ombak laut biru dipadukan rangka kayu berukir tradisional.</p>
-            <div class="pmeta">
-              <div class="pm"><span class="l">Tools</span><span class="v">SketchUp</span></div>
-              <div class="pm"><span class="l">Material</span><span class="v">Wood, Stained Glass</span></div>
-            </div>
-            <span class="s-view">View Details ↗</span>
+            <div class="p-sub">Partisi Multifungsi</div>
           </div>
         </div>
       </div>
     </div>
+    <button class="car-nav car-prev" id="car-prev" disabled>&#8249;</button>
+    <button class="car-nav car-next" id="car-next">&#8250;</button>
     <div class="car-dots" id="car-dots"></div>
-    <div class="car-counter" id="car-counter">1 / 4</div>
   </div>
 </section>
 
@@ -661,27 +613,28 @@ const PROJECTS=[{title:"Workspace Interior — GPPS Sawahan",sub:"Perancangan Wo
 const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}}),{threshold:.08});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
-const track=document.getElementById('car-track');
-const slides=track.querySelectorAll('.slide');
+const posterTrack=document.getElementById('poster-track');
+const posters=posterTrack.querySelectorAll('.poster-card');
 const prevBtn=document.getElementById('car-prev');
 const nextBtn=document.getElementById('car-next');
 const dotsC=document.getElementById('car-dots');
-const counter=document.getElementById('car-counter');
 let cur=0;
-slides.forEach((_,i)=>{const d=document.createElement('button');d.className='car-dot'+(i===0?' active':'');d.addEventListener('click',()=>goTo(i));dotsC.appendChild(d)});
-function goTo(n){cur=Math.max(0,Math.min(n,slides.length-1));track.style.transform=`translateX(-${cur*100}%)`;prevBtn.disabled=cur===0;nextBtn.disabled=cur===slides.length-1;dotsC.querySelectorAll('.car-dot').forEach((d,i)=>d.classList.toggle('active',i===cur));counter.textContent=`${cur+1} / ${slides.length}`}
+const CARD_W=260,GAP=16;
+posters.forEach((_,i)=>{const d=document.createElement('button');d.className='car-dot'+(i===0?' active':'');d.addEventListener('click',()=>goTo(i));dotsC.appendChild(d)});
+function goTo(n){cur=Math.max(0,Math.min(n,posters.length-1));posters.forEach((p,i)=>p.classList.toggle('active',i===cur));const containerW=posterTrack.parentElement.offsetWidth;const offset=cur*(CARD_W+GAP)-(containerW-CARD_W)/2;posterTrack.style.transform=`translateX(${-offset}px)`;prevBtn.disabled=cur===0;nextBtn.disabled=cur===posters.length-1;dotsC.querySelectorAll('.car-dot').forEach((d,i)=>d.classList.toggle('active',i===cur))}
 prevBtn.addEventListener('click',()=>goTo(cur-1));
 nextBtn.addEventListener('click',()=>goTo(cur+1));
 let tx=0,moving=false;
-track.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;moving=true},{passive:true});
-track.addEventListener('touchmove',e=>{e.preventDefault()},{passive:false});
-track.addEventListener('touchend',e=>{if(!moving)return;moving=false;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50){dx<0?goTo(cur+1):goTo(cur-1)}});
+posterTrack.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;moving=true},{passive:true});
+posterTrack.addEventListener('touchmove',e=>{e.preventDefault()},{passive:false});
+posterTrack.addEventListener('touchend',e=>{if(!moving)return;moving=false;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50){dx<0?goTo(cur+1):goTo(cur-1)}});
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')goTo(cur+1);if(e.key==='ArrowLeft')goTo(cur-1)});
+window.addEventListener('resize',()=>goTo(cur));
+goTo(0);
 
 const modal=document.getElementById('modal');
 function openModal(idx){const p=PROJECTS[idx];document.getElementById('modal-img').src=p.hero;document.getElementById('modal-title').textContent=p.title;document.getElementById('modal-sub').textContent=p.sub;document.getElementById('modal-desc').textContent=p.desc;document.getElementById('modal-meta').innerHTML=p.meta.map(([l,v])=>`<div class="pm"><span class="l">${l}</span><span class="v">${v}</span></div>`).join('');document.getElementById('modal-gal').innerHTML=p.images.map(i=>`<img src="${i}" alt="" data-lb>`).join('');modal.classList.add('open');document.body.style.overflow='hidden'}
-document.querySelectorAll('.s-view').forEach(btn=>{btn.addEventListener('click',e=>{e.stopPropagation();openModal(btn.closest('.slide').dataset.proj)})});
-document.querySelectorAll('.slide').forEach(el=>{el.addEventListener('click',e=>{if(e.target.closest('.pgal-t')||e.target.closest('.s-view'))return;openModal(el.dataset.proj)})});
+posters.forEach(el=>{el.addEventListener('click',()=>{if(el.classList.contains('active'))openModal(el.dataset.proj);else goTo(+el.dataset.proj)})});
 document.getElementById('modal-x').addEventListener('click',()=>{modal.classList.remove('open');document.body.style.overflow=''});
 modal.addEventListener('click',e=>{if(e.target===modal){modal.classList.remove('open');document.body.style.overflow=''}});
 
