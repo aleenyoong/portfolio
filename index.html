@@ -22,6 +22,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 80px;display:fl
 .nav-r{display:flex;align-items:center;gap:24px}
 .nav-r a{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;transition:color .2s}
 .nav-r a:hover{color:#fff}
+.nav-r a.active{color:var(--purple);position:relative}
+.nav-r a.active::after{content:'';position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);width:16px;height:3px;border-radius:2px;background:var(--purple)}
 .nav-cta{background:var(--purple);color:#fff!important;padding:8px 20px;border-radius:50px;font-size:12px;font-weight:700;letter-spacing:.5px;transition:all .25s}
 .nav-cta:hover{background:#7c3aed;transform:translateY(-1px);box-shadow:0 4px 16px rgba(139,92,246,.4)}
 
@@ -660,6 +662,12 @@ document.getElementById('lb-x').addEventListener('click',()=>lb.classList.remove
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){lb.classList.remove('open');modal.classList.remove('open');document.body.style.overflow=''}});
 
 document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}})});
+
+const navLinks=document.querySelectorAll('.nav-r a:not(.nav-cta)');
+const sections=[{id:'',el:document.querySelector('.hero')},{id:'about',el:document.getElementById('about')},{id:'toolkit',el:document.getElementById('toolkit')},{id:'projects',el:document.getElementById('projects')},{id:'contact',el:document.getElementById('contact')}];
+function updateActiveNav(){const y=window.scrollY+120;let current='';sections.forEach(s=>{if(s.el&&s.el.offsetTop<=y)current=s.id});navLinks.forEach(a=>{const href=a.getAttribute('href').replace('#','');a.classList.toggle('active',href===current)})}
+window.addEventListener('scroll',updateActiveNav,{passive:true});
+updateActiveNav();
 
 let orbitRAF=0,orbitAngle=0,orbitT0=0;
 function startOrbit(){const ov=document.getElementById('buildCursors');if(!ov)return;const cs=ov.querySelectorAll('.build-cursor');const r=150;orbitT0=performance.now();const pInner=document.querySelector('.preloader-inner');function tick(){let cx,cy;if(pInner&&pInner.offsetParent!==null){const lr=pInner.getBoundingClientRect();cx=lr.left+lr.width/2;cy=lr.top+lr.height/2}else{cx=window.innerWidth/2;cy=window.innerHeight/2}const fade=Math.min(1,(performance.now()-orbitT0)/700);orbitAngle+=.012;cs.forEach((c,i)=>{const a=orbitAngle+(i/cs.length)*Math.PI*2;c.style.left=(cx+Math.cos(a)*r)+'px';c.style.top=(cy+Math.sin(a)*r)+'px';c.style.opacity=fade});orbitRAF=requestAnimationFrame(tick)}orbitRAF=requestAnimationFrame(tick)}
