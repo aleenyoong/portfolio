@@ -633,9 +633,8 @@ const prevBtn=document.getElementById('car-prev');
 const nextBtn=document.getElementById('car-next');
 const dotsC=document.getElementById('car-dots');
 let cur=0;
-const CARD_W=260,GAP=16;
 posters.forEach((_,i)=>{const d=document.createElement('button');d.className='car-dot'+(i===0?' active':'');d.addEventListener('click',()=>goTo(i));dotsC.appendChild(d)});
-function goTo(n){cur=Math.max(0,Math.min(n,posters.length-1));posters.forEach((p,i)=>p.classList.toggle('active',i===cur));const containerW=posterTrack.parentElement.offsetWidth;const offset=cur*(CARD_W+GAP)-(containerW-CARD_W)/2;posterTrack.style.transform=`translateX(${-offset}px)`;prevBtn.disabled=cur===0;nextBtn.disabled=cur===posters.length-1;dotsC.querySelectorAll('.car-dot').forEach((d,i)=>d.classList.toggle('active',i===cur))}
+function goTo(n){cur=Math.max(0,Math.min(n,posters.length-1));posters.forEach((p,i)=>p.classList.toggle('active',i===cur));const cardW=posters[0].offsetWidth;const gap=parseFloat(getComputedStyle(posterTrack).gap)||16;const containerW=posterTrack.parentElement.offsetWidth;const offset=cur*(cardW+gap)-(containerW-cardW)/2;posterTrack.style.transform=`translateX(${-offset}px)`;prevBtn.disabled=cur===0;nextBtn.disabled=cur===posters.length-1;dotsC.querySelectorAll('.car-dot').forEach((d,i)=>d.classList.toggle('active',i===cur))}
 prevBtn.addEventListener('click',()=>goTo(cur-1));
 nextBtn.addEventListener('click',()=>goTo(cur+1));
 let tx=0,moving=false;
