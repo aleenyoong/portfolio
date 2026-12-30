@@ -27,6 +27,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 80px;display:fl
 .nav-r a.active::after{content:'';position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);width:16px;height:3px;border-radius:2px;background:var(--purple)}
 .nav-cta{background:var(--purple);color:#fff!important;padding:8px 20px;border-radius:50px;font-size:12px;font-weight:700;letter-spacing:.5px;transition:all .25s}
 .nav-cta:hover{background:#7c3aed;transform:translateY(-1px);box-shadow:0 4px 16px rgba(139,92,246,.4)}
+.nav-burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.nav-burger span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:.3s}
 
 /* === HERO === */
 .hero{min-height:100vh;display:flex;align-items:center;padding:100px 80px 60px;position:relative;overflow:hidden}
@@ -231,7 +233,9 @@ footer p{font-size:11px;color:var(--dim)}
 @media(max-width:900px){
   .hero-inner{grid-template-columns:1fr;text-align:center}
   .hero-sub{margin:0 auto 28px}
-  .hero-actions{justify-content:center}
+  .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:320px;margin:0 auto 36px}
+  .hero-actions .btn{padding:12px 10px;font-size:12px;text-align:center;white-space:nowrap}
+  .hero-actions .btn:first-child{grid-column:1/-1}
   .hero-chips{justify-content:center}
   .hero-right{order:1}
   .photo-area{max-width:320px;margin:0 auto}
@@ -249,8 +253,11 @@ footer p{font-size:11px;color:var(--dim)}
   .section{padding:50px 16px}
   .hero{padding:90px 16px 30px}
   nav{padding:12px 16px}
-  .nav-r{gap:14px}
-  .nav-r a{font-size:10px}
+  .nav-r{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(10,10,20,.97);backdrop-filter:blur(20px);padding:20px 16px;gap:0;border-bottom:1px solid var(--border)}
+  .nav-r.open{display:flex}
+  .nav-r a{font-size:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+  .nav-cta{display:block;text-align:center;margin-top:12px;border-bottom:none!important}
+  .nav-burger{display:flex}
   .modal{border-radius:18px}
   .modal-body{padding:20px 18px}
   .modal-body h2{font-size:20px}
@@ -340,6 +347,7 @@ nav.scrolled{background:rgba(10,10,20,.95);border-bottom-color:rgba(139,92,246,.
     <a href="#projects">Work</a>
     <a href="#contact" class="nav-cta">Hire Me</a>
   </div>
+  <button class="nav-burger" id="navBurger" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
 
 <!-- HERO -->
@@ -381,7 +389,7 @@ nav.scrolled{background:rgba(10,10,20,.95);border-bottom-color:rgba(139,92,246,.
       </div>
       <div class="hero-chips">
         <div class="chip build-target" id="chip-projects"><b style="color:var(--green)">4</b> Projects</div>
-        <div class="chip build-target" id="chip-tools"><b style="color:var(--yellow)">7</b> Tools</div>
+        <div class="chip build-target" id="chip-tools"><b style="color:var(--yellow)">9</b> Tools</div>
         <div class="chip build-target" id="chip-3d"><b style="color:var(--cyan)">3D</b> Visualizer</div>
       </div>
     </div>
@@ -493,9 +501,11 @@ nav.scrolled{background:rgba(10,10,20,.95);border-bottom-color:rgba(139,92,246,.
     <div class="tool reveal reveal-d1"><div class="icon" style="color:var(--cyan)">AC</div><div class="tname">AutoCAD</div><div class="bar"><div class="fill" style="width:65%;background:var(--cyan)"></div></div><div class="lvl">Intermediate</div></div>
     <div class="tool reveal reveal-d2"><div class="icon" style="color:var(--orange)">EN</div><div class="tname">Enscape</div><div class="bar"><div class="fill" style="width:35%;background:var(--orange)"></div></div><div class="lvl">Beginner</div></div>
     <div class="tool reveal reveal-d3"><div class="icon" style="color:var(--yellow)">RY</div><div class="tname">Rayon</div><div class="bar"><div class="fill" style="width:65%;background:var(--yellow)"></div></div><div class="lvl">Intermediate</div></div>
-    <div class="tool reveal"><div class="icon" style="color:var(--pink)">AF</div><div class="tname">Affinity</div><div class="bar"><div class="fill" style="width:65%;background:var(--pink)"></div></div><div class="lvl">Intermediate</div></div>
+    <div class="tool reveal"><div class="icon" style="color:var(--pink)">AF</div><div class="tname">Affinity Designer</div><div class="bar"><div class="fill" style="width:65%;background:var(--pink)"></div></div><div class="lvl">Intermediate</div></div>
     <div class="tool reveal reveal-d1"><div class="icon" style="color:var(--green)">AE</div><div class="tname">After Effects</div><div class="bar"><div class="fill" style="width:90%;background:var(--green)"></div></div><div class="lvl">Advanced</div></div>
     <div class="tool reveal reveal-d2"><div class="icon" style="color:var(--cyan)">PS</div><div class="tname">Photoshop</div><div class="bar"><div class="fill" style="width:55%;background:var(--cyan)"></div></div><div class="lvl">Intermediate</div></div>
+    <div class="tool reveal"><div class="icon" style="color:var(--purple)">CC</div><div class="tname">CapCut</div><div class="bar"><div class="fill" style="width:70%;background:var(--purple)"></div></div><div class="lvl">Intermediate</div></div>
+    <div class="tool reveal reveal-d1"><div class="icon" style="color:var(--pink)">FG</div><div class="tname">Figma</div><div class="bar"><div class="fill" style="width:50%;background:var(--pink)"></div></div><div class="lvl">Intermediate</div></div>
   </div>
 </section>
 
@@ -660,6 +670,10 @@ const mainNav=document.getElementById('mainNav');
 window.addEventListener('scroll',()=>{const y=window.scrollY;mainNav.classList.toggle('scrolled',y>60);document.querySelectorAll('.blob').forEach(el=>{el.style.transform='translateY('+(y*.04)+'px)'})},{passive:true});
 
 document.getElementById('aboutCard').addEventListener('click',function(e){if(e.target.closest('a'))return;this.classList.toggle('flipped')});
+
+const burger=document.getElementById('navBurger');const navR=document.querySelector('.nav-r');
+burger.addEventListener('click',()=>{navR.classList.toggle('open')});
+navR.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navR.classList.remove('open')));
 
 </script>
 </body>
